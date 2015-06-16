@@ -77,3 +77,6 @@ section.paragraphs.first.section
 section.paragraphs.first.section(3)
 # => section of level 3, if paragraph is inside it
 ```
+
+Want more goodness? Look what you can do with [Wikilinks|Nodes -- wikilinks]
+and [Templates|Nodes -- templates]
