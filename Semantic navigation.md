@@ -1,4 +1,8 @@
-# Semantic navigation: tastier things
+So, you already received some page from wikipedia and inspected and
+navigated data structure. All in all, that's enough to extract information
+of any kind. But Infoboxer can do it smoother.
+
+**Semantic navigation**: that's where things become tastier.
 
 ## Simple Shortcuts
 
