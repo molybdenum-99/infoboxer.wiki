@@ -1,0 +1,75 @@
+# Semantic navigation: tastier things
+
+## Simple Shortcuts
+
+* `Page#paragraphs` - all paragraph-level nodes (plain paragraphs, list
+  items, headings, pre-formatted lines - but not tables, templates or lists)
+* `Page#external_links`, `Page#images`, `Page#tables`,
+  `Page#templates` -- pretty self-explanatory
+* `Page#wikilinks` is almost the same, yet it returns you by default only
+  no-namespace wikilinks, you can do `#wikilinks('Namespace')` to
+  receive wikilinks in namespace, and `#wikilinks(nil)` to receive all
+  of them
+* All of above methods can take any number of additional selectors, so
+  you can do things like `Page#tables(class: 'wikitable')`
+* Same methods are available in any node, so you can do something like
+  `page.paragraphs.first.wikilinks` easily
+* `Node#bold?`, `Node#italic?`, `Node#heading?` and `Node#heading?(level)`
+  are checks if current node **inside** named formatting. Use it like
+  `page.wikilinks.select(&:bold?)` -- only bold, significant links!
+* Any more ideas? Drop me a line! (Or pull request ;)
+
+## Document Sections
+
+"Flat" document model (heading, then paragraph, then another heading) is
+responds to Wikipedia structure (and to typical HTML), but it's not semantic enough!
+
+So, here are sections:
+
+```ruby
+page.intro # paragraphs before first heading
+page.sections # top-level document sections, made of heading and nodes
+              # before next heading of same level
+
+sec = page.sections.first
+sec.heading # => <Heading(level=2)....>
+sec.body # => all nodes in section
+```
+
+You can also make use of:
+* `#paragraphs`, `#images` and so on -- just like for document itself;
+* even `Section#intro` and `Section#sections` -- for next-level section
+  navigation (heading 3 and so on).
+
+If you know which section do you need, just use:
+
+```ruby
+# section named "Culture"
+page.section('Culture')
+
+# section "Visual arts" inside "Culture"
+page.section('Culture').section('Visual arts')
+# or just
+page.section('Culture', 'Visual arts')
+```
+
+**Gotcha**: sections are "virtual" nodes, they are NOT in a tree. So, you may
+be surprised with:
+
+```ruby
+page.lookup(Section)
+# => []
+section = page.sections.first
+# => <Section...>
+section.paragraphs.first.lookup_parent(Section)
+# => []
+section.paragraphs.first.parent
+# => <Page....>
+
+# but there IS Node#section for each node:
+section.paragraphs.first.section
+# => <Section...>
+# or
+section.paragraphs.first.section(3)
+# => section of level 3, if paragraph is inside it
+```
