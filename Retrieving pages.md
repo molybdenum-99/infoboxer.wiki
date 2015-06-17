@@ -18,11 +18,16 @@ Infoboxer.wikipedia(:fr).get('Argentine')
 
 ## From sister projects
 
+> **Wikimedia sister projects** are all the publicly available wikis
+  operated by the Wikimedia Foundation, including Wikipedia. [→](https://en.wikipedia.org/wiki/Wikipedia:Wikimedia_sister_projects)
+
 ```ruby
 Infoboxer.wiktionary.get('test')
-
 Infoboxer.wikiquote.get('Vonnegut')
+Infoboxer.commons.get('Category:Kittens')
+Infoboxer.wikivoyage.get('Chiang Mai')
 ```
+
 
 ## From Wikia wikis
 
@@ -45,9 +50,24 @@ As simple as that:
 Infoboxer.wiki('mydomain.com').get('My Product')
 ```
 
-Note: this assumes you have `api.php` installed as usual at `/w/api.php`.
+**Note**: this assumes you have `api.php` installed as usual at `/w/api.php`.
 If it is not so, use slightly more verbose version with full api URL:
 
 ```ruby
 Infoboxer.wiki('http://mydomain.com/myapipath/api.php').get('My Product')
+```
+
+## Setting User-Agent header
+
+(You **should** do it before any significant amount of data extraction,
+per [Wikipedia terms|Wikipedia terms and conditions]):
+
+```ruby
+UA = 'MyCoolTool/1.1 (http://example.com/MyCoolTool/; MyCoolTool@example.com)'
+
+# All requests to all wikis will be with your User-Agent:
+Infoboxer.user_agent = UA
+
+# or, alternatively, just for one target site:
+client = Infoboxer.wikipedia(user_agent: UA)
 ```
