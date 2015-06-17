@@ -1,0 +1,16 @@
+* [Intro]
+* [Showcase]
+* [Retrieving pages]
+* [Extracting information]
+  * [Nodes]
+    * [Wikilinks]
+    * [Templates]
+    * Tables (work in progress)
+  * [Tree navigation basics]
+  * [Semantic navigation]
+* **Advanced topics**
+  * [Reasons]
+  * [Parsing quality]
+  * [Performance]
+  * [Localization]
+  * [Wikipedia terms and conditions]
