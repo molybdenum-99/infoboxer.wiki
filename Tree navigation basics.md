@@ -1,4 +1,4 @@
-# Tree navigation basics: explore the data
+**Explore the data**
 
 ## Getting started
 
@@ -64,4 +64,4 @@ enough (and it is pure Ruby).
 Surprisingly, that's enough power to get virtually everything Wikipedia
 can provide. Yet there's more!
 
-Next: [Semantic navigation|Semantic%20navigation]
+Next: [[Semantic navigation]]
