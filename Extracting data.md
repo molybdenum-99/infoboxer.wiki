@@ -1,6 +1,6 @@
 Infoboxer's page is basically a tree of nodes (like
 [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree)
-or [DOM](https://en.wikipedia.org/wiki/Document_Object_Model). It means,
+or [DOM](https://en.wikipedia.org/wiki/Document_Object_Model)). It means
 a paragraph with some bold text and hyperlink inside is parsed into structure
 like this:
 
@@ -37,7 +37,7 @@ Infobox.get('Sri Lanka').
 ```
 
 Further reading:
-* [Nodes]
-* [Tree navigation basics]
-* [Semantic navigation]
-* [Tips and tricks]
+* [[Nodes]]
+* [[Tree navigation basics]]
+* [[Semantic navigation]]
+* [[Tips and tricks]]
