@@ -28,7 +28,6 @@ Infoboxer.commons.get('Category:Kittens')
 Infoboxer.wikivoyage.get('Chiang Mai')
 ```
 
-
 ## From Wikia wikis
 
 [Wikia](http://www.wikia.com/) hosts a lot of of interesting Wikis, all
@@ -47,7 +46,7 @@ Infoboxer.wikia('tardis', :fr).get('Onzième Docteur')
 
 As simple as that:
 ```ruby
-Infoboxer.wiki('mydomain.com').get('My Product')
+Infoboxer.wiki('http://mydomain.com').get('My Product')
 ```
 
 **Note**: this assumes you have `api.php` installed as usual at `/w/api.php`.
@@ -71,3 +70,5 @@ Infoboxer.user_agent = UA
 # or, alternatively, just for one target site:
 client = Infoboxer.wikipedia(user_agent: UA)
 ```
+
+Next: [[Extracting information]]
