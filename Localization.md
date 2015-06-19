@@ -19,7 +19,7 @@ TODO: Not enough information!!!
 
 **NB**: Wikipedia has local strings in many essential markup parts, like
 `[[File:` (which means start of embedded media) -- this also can look like
-`[[Fichier:` at fr.wikipedia.org or `[Файл:` at ru.wikipedia.org. But
+`[[Fichier:` at fr.wikipedia.org or `[[Файл:` at ru.wikipedia.org. But
 Infoboxer gracefully handling this inside (by receiving list of files with
 the page from the API, and from them determining prefixes), so, nothing
 to bother about here.

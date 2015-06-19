@@ -8,8 +8,6 @@ and easily understandable:
 * each tree node type has its own class with obvious name: Infoboxer::Paragraph,
   Infoboxer::Heading, Infoboxer::UnorderedList and so on.
 
-## Navigating the tree
-
 Tree navigation is done like this:
 
 ```ruby
@@ -40,7 +38,8 @@ page.lookup(UnorderedList).lookup_children(text: /wtf\?/)
 Arguments passed to any `lookup_*` method is a list of selectors, which
 can contain those values:
 * Node class (like `ListItem`);
-* Hash of "symbold => pattern" values, where `symbol` is any node getter,
+* Symbol (like `:empty?`) -- Node is checked
+* Hash of "symbol => pattern" values, where `symbol` is any node getter,
   and the `pattern` is value to check against (checks are performed with
   `===`, so you can do things like `text: /something/`);
 * block, which receives node and returns true or false.
