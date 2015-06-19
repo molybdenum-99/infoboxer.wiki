@@ -19,10 +19,11 @@ which is basically Array with some additions like:
 * `Nodes#text` returns joined text of all nodes
 * `Nodes#fetch('variable')` fetches variables from all templates in
   nodes list
-* `Nodes#...`
+* `Nodes#...` TODO
 
 The idea is simple and already seen in DOM tree navigators like Nokogiri
-or jQuery.
+or jQuery: in most common cases you can work with list of nodes the same
+way you work with only node.
 
 ## Node text gotchas
 
@@ -55,6 +56,9 @@ page.headings.each{|h| puts ' ' * h.level + h.text}
 # But
 page = Infoboxer.get('Argentina')
 page.headings.each{|h| puts ' ' * h.level + h.text_}
+# Output:
+
+# ...
 ```
 
 **Tables** is rendered (somewhat experimentally) with [terminal-table] gem.
@@ -82,4 +86,4 @@ puts Infoboxer.wp.get('Sri Lanka').tables.first.text
 
 ```
 
-Next: [[Tree navigation basics]]
+**Next: [[Tree navigation basics]]**

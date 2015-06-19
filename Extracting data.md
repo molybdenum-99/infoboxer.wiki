@@ -10,7 +10,7 @@ para = Infoboxer::Parser.paragraphs("Some paragraph with '''bold with [[Link]]''
 # => #<Paragraph: #<Text: "Some paragraph with ">, #<Bold: #<Text>, #<Wikilink(link: "Link"): 1 nodes>>> 
 
 # show its structure:
-bundle :008 > puts para.to_tree
+puts para.to_tree
 # <Paragraph>
 #   Some paragraph with  <Text>
 #   <Bold>
@@ -33,10 +33,10 @@ Infobox.get('Sri Lanka').
   tables.first.body.
   map{|tr| tr.children.first.to_s}
 
-# => ["Central", " Eastern", "North Central", " Northern", "North Western", " Sabaragamuwa", "Southern", " Uva", "Western"]
+# => ["Central", "Eastern", "North Central", "Northern", "North Western", "Sabaragamuwa", "Southern", "Uva", "Western"]
 ```
 
-Further reading:
+**Further reading**:
 * [[Nodes]]
 * [[Tree navigation basics]]
 * [[Semantic navigation]]

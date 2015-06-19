@@ -1,16 +1,4 @@
-**Explore the data**
-
-## Getting started
-
-The page basically contains a parsing tree of all *nodes*. You can see
-it like this:
-
-```ruby
-puts page.to_tree
-```
-
-(CAUTION: for typical Wikipedia page it can easily produce tens of
-thousands of lines!)
+**Exploring the data**
 
 The content model of the tree tries to be straightforward, not very deep
 and easily understandable:
@@ -19,12 +7,6 @@ and easily understandable:
   and allowed HTML tags;
 * each tree node type has its own class with obvious name: Infoboxer::Paragraph,
   Infoboxer::Heading, Infoboxer::UnorderedList and so on.
-
-Basic node methods:
-* `Node#text` -- text of node and all of it children
-* `Node#children` -- list of node children
-* `Node#parent` -- node parent
-* `Node#to_tree` -- pretty output of node and all of its chidren as a tree
 
 ## Navigating the tree
 
@@ -43,20 +25,25 @@ page.lookup(Paragraph).first.lookup_child(Italic)
 
 # Node#lookup_parent
 page.lookup(ListItem).first.lookup_parent(UnorderedList)
+
+# Node#lookup_siblings
+page.lookup(ListItem).first.lookup_siblings(index: 4)
 ```
 
-Each lookup returns special `Nodes` type - which is `Array` with some
-useful extensions:
-
-1. `Nodes#text` gives you joined string of all nodes inside (strings are
-   joined smartly, so you'll have paragraphs separated with `"\n"` and
-   inlines joined;
-2. `Nodes#lookup_*` methods are the same as for individual node, so you
-   can just continue your navigation like:
+Each lookup returns [[Nodes|Nodes#nodes-collection]] type, and it has
+methods to just continue your lookup like this:
 
 ```ruby
 page.lookup(UnorderedList).lookup_children(text: /wtf\?/)
 ```
+
+Arguments passed to any `lookup_*` method is a list of selectors, which
+can contain those values:
+* Node class (like `ListItem`);
+* Hash of "symbold => pattern" values, where `symbol` is any node getter,
+  and the `pattern` is value to check against (checks are performed with
+  `===`, so you can do things like `text: /something/`);
+* block, which receives node and returns true or false.
 
 It's not an XPath-strength solution, yet it is straightforward and powerful
 enough (and it is pure Ruby).
@@ -64,4 +51,4 @@ enough (and it is pure Ruby).
 Surprisingly, that's enough power to get virtually everything Wikipedia
 can provide. Yet there's more!
 
-Next: [[Semantic navigation]]
+**Next: [[Semantic navigation]]**

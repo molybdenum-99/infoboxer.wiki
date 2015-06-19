@@ -71,4 +71,4 @@ Infoboxer.user_agent = UA
 client = Infoboxer.wikipedia(user_agent: UA)
 ```
 
-Next: [[Extracting data]]
+**Next: [[Extracting data]]**
