@@ -108,3 +108,59 @@ their name. Most commonly used templates of **English Wikipedia** are
 already defined in `media_wiki/traits/en.wikipedia.org.rb`. The help
 would be gratefully appreciated to expand defined templates list and
 define them for other languages and Wikis.
+
+Basically, the things are working this way:
+* Any template is **standalone** by default (and instances of class Template);
+* You can define that <templatename> is **inline template** -- templates
+  with this name become traversable by page lookup; their unnamed variables
+  become children, and named variables are node params now; text of such
+  templates is rendered by joining children texts (those templates are
+  instances of InFlowTemplate).
+* You can redefine `#text` and `#children` to achieve desired effects (for
+  example, default behavior for `{{Convert|100|km|mi}}` would produce
+  "100kmmi", but in was redefined to make more reasonable output "100 km");
+* Basically, you can define some additional functionality for any
+  template.
+
+All template-related definitions are done either in "site traits":
+
+```ruby
+MediaWiki.traits_for('fr.wikipedia.org') do
+  inline_template 'coord'
+
+  inline_template ',' do
+    def text
+      ' · '
+    end
+  end
+
+  template /^Infobox/ do
+    def duration
+      fetch('durée')
+    end
+  end
+end
+```
+
+...or it can be done in block while fetching the page:
+
+```ruby
+page =
+  Infoboxer.wp.get('Spirit (rover)'){
+    inline_template('Age in sols'){
+      def value
+        d1 = Date.new(*fetch('year1', 'month1', 'day1').map(&:to_i), Date::GREGORIAN)
+        d2 = Date.new(*fetch('year2', 'month2', 'day2').map(&:to_i), Date::GREGORIAN)
+
+        (0.97324429671 * (d2-d1).floor + 0.5).floor
+      end
+
+      def text
+        value.to_s
+      end
+    }
+  }
+
+page.section('Mission timeline', '2008', 'Winter dust storm').paragraphs.last.text
+# => "From sols 1728 to 1734,..."
+```
