@@ -27,7 +27,7 @@ from them.
 Like this:
 
 ```ruby
-Infobox.get('Sri Lanka').
+Infoboxer.wp.get('Sri Lanka').
   section('Politics').
   section('Administrative divisions').
   tables.first.body.

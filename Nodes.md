@@ -47,14 +47,13 @@ extra "\n\n"-s can be irritating. For such cases there's method with
 cumbersome name `#text_` -- which is kinda synonym for `node.text.strip`
 
 ```ruby
-page = Infoboxer.get('Argentina')
+page = Infoboxer.wp.get('Argentina')
 page.headings.each{|h| puts ' ' * h.level + h.text}
 # Output:
 
 # ...
 
 # But
-page = Infoboxer.get('Argentina')
 page.headings.each{|h| puts ' ' * h.level + h.text_}
 # Output:
 

@@ -49,7 +49,7 @@ puts Infoboxer.wp.get('Breaking Bad (season 1)').
 After this introspection, the extraction algo is clear:
 
 ```ruby
-Infoboxer.get('Breaking Bad (season 1)').
+Infoboxer.wp.get('Breaking Bad (season 1)').
   section('Episodes').templates(/^Episode list/).map{|t|
     t.fetch_hash('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
   }
