@@ -81,7 +81,7 @@ not looking inside them, and `page#to_text` are render nothing on their place.
 Second kind is **in the flow** templates. For example:
 
 ```ruby
-para = Infoboxer.parser.paragraph %Q{...Spirit averaged {{Convert|169|Wh}} per day.}
+para = Infoboxer::Parser.paragraph %Q{...Spirit averaged {{Convert|169|Wh}} per day.}
 
 # See, there's no blanks on their place, but rather computed value instead!
 puts para.to_text
