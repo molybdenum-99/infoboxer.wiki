@@ -53,8 +53,10 @@ page.section('Culture')
 
 # section "Visual arts" inside "Culture"
 page.section('Culture').section('Visual arts')
-# or just
+# or just:
 page.section('Culture', 'Visual arts')
+# or sugar for second-level sections:
+page.section('Culture' => 'Visual arts')
 ```
 
 **Gotcha**: sections are "virtual" nodes, they are NOT in a tree. So, you may
@@ -78,5 +80,7 @@ section.paragraphs.first.section(3)
 # => section of level 3, if paragraph is inside it
 ```
 
-Want more goodness? Look what you can do with [[Wikilinks|Nodes -- wikilinks]]
-and [[Templates|Nodes -- templates]]
+**Next topics:**
+* [[On Templates]] -- the real strenght (and sometimes the real pain of
+  Wikipedia content is in templates'
+* [[Tips and tricks]] -- 

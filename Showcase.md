@@ -8,7 +8,8 @@ puts Infoboxer.wp.get('Argentina').infobox.fetch('ethnic_groups')
 ```
 
 Shows:
-* simple page and infobox data extraction.
+* simple page and infobox data extraction;
+* text output from complex nodes.
 
 ## Porshe 911 engines
 
@@ -30,7 +31,7 @@ Shows:
 
 ```ruby
 Infoboxer.wp.get('Kilgore Trout').
-  section('"Works" by Kilgore Trout').sections.
+  sections('"Works" by Kilgore Trout' => /.*/).
   lookup(ListItem).map{|li|
     {
       title: li.lookup(Italic).first.text,
@@ -48,7 +49,7 @@ Shows:
 ## Wikitravel: extract list of venues by city and type
 
 ```ruby
-Infoboxer.wikitravel.get('Chiang Mai').
+Infoboxer.wikivoyage.get('Chiang Mai').
   section('See' => 'Elephants').templates('see').
   fetch_hash('name', 'address', 'price')
 ```
@@ -71,3 +72,7 @@ Infoboxer.wp.get('Argentina', 'Bolivia', 'Chile').map{|page|
 Shows:
 * extracting several pages at once (in one request to Wikipedia API!);
 * following wikilinks and parsing page by link.
+
+**Next topics**:
+* [[Retrieving pages]]
+* [[Extracting data]]

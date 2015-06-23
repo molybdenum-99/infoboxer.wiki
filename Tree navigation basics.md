@@ -16,13 +16,13 @@ page.lookup(Wikilink) # all wikilinks on page
 page.lookup(Heading, level: 3) # all headings of level 3 only
 page.lookup(Wikilink){|l| l.text.include?('federation')}
 
-# Node#lookup_child
-page.lookup(Paragraph).first.lookup_child(Italic)
+# Node#lookup_children
+page.lookup(Paragraph).first.lookup_children(Italic)
 # => only italics which are direct children of the para (doesn't returns
 #    italics inside links, for example)
 
-# Node#lookup_parent
-page.lookup(ListItem).first.lookup_parent(UnorderedList)
+# Node#lookup_parents
+page.lookup(ListItem).first.lookup_parents(UnorderedList)
 
 # Node#lookup_siblings
 page.lookup(ListItem).first.lookup_siblings(index: 4)
@@ -38,14 +38,15 @@ page.lookup(UnorderedList).lookup_children(text: /wtf\?/)
 Arguments passed to any `lookup_*` method is a list of selectors, which
 can contain those values:
 * Node class (like `ListItem`);
-* Symbol (like `:empty?`) -- Node is checked
+* Symbol (like `:empty?`) -- Node is checked for having this method and
+  returning truthy value from it;
 * Hash of "symbol => pattern" values, where `symbol` is any node getter,
   and the `pattern` is value to check against (checks are performed with
   `===`, so you can do things like `text: /something/`);
 * block, which receives node and returns true or false.
 
-It's not an XPath-strength solution, yet it is straightforward and powerful
-enough (and it is pure Ruby).
+It's not an XPath-strength solution, yet it is straightforward and flexible
+(and it is pure Ruby).
 
 Surprisingly, that's enough power to get virtually everything Wikipedia
 can provide. Yet there's more!

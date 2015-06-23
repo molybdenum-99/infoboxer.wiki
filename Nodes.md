@@ -10,7 +10,7 @@ The basic methods for each node are:
 
 Also, many nodes has some convinience methods and additional attributes,
 like `Wikilink#link`, or `Image#caption`, or `Template#name` -- all of
-them can be found in API docs.
+them can be found in [API docs](link/to/api).
 
 ## Nodes collection
 

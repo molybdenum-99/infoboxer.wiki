@@ -31,8 +31,9 @@ Infoboxer.wikivoyage.get('Chiang Mai')
 ## From Wikia wikis
 
 [Wikia](http://www.wikia.com/) hosts a lot of of interesting Wikis, all
-published under copyleft and very interesting to stud. So, Infoboxer provides
-shortcut for this, too:
+published under copyleft and very interesting to study (the largest and
+most complete of them created by books, TV shows and games fans). So,
+Infoboxer provides shortcut for this, too:
 
 ```ruby
 # Default language

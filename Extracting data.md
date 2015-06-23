@@ -5,11 +5,11 @@ a paragraph with some bold text and hyperlink inside is parsed into structure
 like this:
 
 ```ruby
-# parse paragraphs
-para = Infoboxer::Parser.paragraphs("Some paragraph with '''bold with [[Link]]''").first
-# => #<Paragraph: #<Text: "Some paragraph with ">, #<Bold: #<Text>, #<Wikilink(link: "Link"): 1 nodes>>> 
+# Parse paragraph
+para = Infoboxer::Parser.paragraph("Some paragraph with '''bold with [[Link]]''")
+# => #<Paragraph: "Some paragraph with bold with Link"> 
 
-# show its structure:
+# Show its structure:
 puts para.to_tree
 # <Paragraph>
 #   Some paragraph with  <Text>
@@ -32,7 +32,6 @@ Infoboxer.wp.get('Sri Lanka').
   section('Administrative divisions').
   tables.first.body.
   map{|tr| tr.children.first.to_s}
-
 # => ["Central", "Eastern", "North Central", "Northern", "North Western", "Sabaragamuwa", "Southern", "Uva", "Western"]
 ```
 
@@ -40,4 +39,5 @@ Infoboxer.wp.get('Sri Lanka').
 * [[Nodes]]
 * [[Tree navigation basics]]
 * [[Semantic navigation]]
+* [[On Templates]]
 * [[Tips and tricks]]
