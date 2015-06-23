@@ -5,7 +5,8 @@ It gets for you wiki pages, parses them and exposes data in easy navigable
 and queriable way. Like this:
 
 ```ruby
-Infoboxer.wp.get('Breaking Bad (season 1)').
+Infoboxer.wikipedia.
+  get('Breaking Bad (season 1)').
   sections('Episodes').
   templates(/^Episode list/).
   fetch_hash('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
