@@ -3,11 +3,9 @@
 * [[Retrieving pages]]
 * [[Extracting data]]
   * [[Nodes]]
-    * [[Wikilinks]]
-    * [[Templates]]
-    * Tables (work in progress)
   * [[Tree navigation basics]]
   * [[Semantic navigation]]
+  * [[On Templates]]
   * [[Tips and tricks]]
 * **Advanced topics**
   * [[Reasons]]
