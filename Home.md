@@ -1,4 +1,4 @@
-**Infoboxer** is library, targeting use of Wikipedia (or any other
+**Infoboxer** is library targeting use of Wikipedia (or any other
 MediaWiki-based wiki) as a rich powerful data source.
 
 It gets for you wiki pages, parses them and exposes data in easy navigable

@@ -1,4 +1,4 @@
-* [[Home|Intro]]
+* [[Intro|Home]]
 * [[Showcase]]
 * [[Retrieving pages]]
 * [[Extracting data]]
