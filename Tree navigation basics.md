@@ -5,8 +5,8 @@ and easily understandable:
 * on the first level there's paragraphs, headings, lists and tables;
 * inside them is inline markup: bolds and italics, links, images, templates
   and allowed HTML tags;
-* each tree node type has its own class with obvious name: Infoboxer::Paragraph,
-  Infoboxer::Heading, Infoboxer::UnorderedList and so on.
+* each tree node type has its own class with obvious name: `Infoboxer::Paragraph`,
+  `Infoboxer::Heading`, `Infoboxer::UnorderedList` and so on.
 
 Tree navigation is done like this:
 
@@ -32,7 +32,7 @@ Each lookup returns [[Nodes|Nodes#nodes-collection]] type, and it has
 methods to just continue your lookup like this:
 
 ```ruby
-page.lookup(UnorderedList).lookup_children(text: /wtf\?/)
+page.lookup(UnorderedList).lookup_children(text: /Argentinian/)
 ```
 
 Arguments passed to any `lookup_*` method is a list of selectors, which
