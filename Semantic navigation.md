@@ -42,6 +42,10 @@ page.wikilinks('Category')
 
 page.wikilinks(nil)
 # => all wikilinks in all the namespaces
+
+# All of the methods above work not only for entire page, but for any
+# node on it, like:
+page.tables.first.images
 ```
 
 Shorcuts for examining node style:
@@ -76,25 +80,30 @@ page.sections # top-level document sections, made of heading and nodes
 sec = page.sections.first
 sec.heading # => <Heading(level=2)....>
 sec.body # => all nodes in section
-```
 
-You can also make use of:
-* `#paragraphs`, `#images` and so on -- just like for document itself;
-* even `Section#intro` and `Section#sections` -- for next-level section
-  navigation (heading 3 and so on).
+# Further navigation inside section:
+sec.paragraphs.first.images
 
-If you know which section do you need, just use:
+# Next level sections:
+sec.intro
+sec.sections
 
-```ruby
-# section named "Culture"
-page.section('Culture')
+# Concrete sections:
+page.sections('Culture')
+# or even
+page.sections(/Season|Episodes/)
 
-# section "Visual arts" inside "Culture"
-page.section('Culture').section('Visual arts')
+# Sections inside sections:
+page.sections('Culture').sections('Visual arts')
 # or just:
-page.section('Culture', 'Visual arts')
+page.sections('Culture', 'Visual arts')
 # or sugar for second-level sections:
-page.section('Culture' => 'Visual arts')
+page.sections('Culture' => 'Visual arts')
+# => 
+
+# multiple sections:
+page.sections('Culture' => /.*/)
+# =>
 ```
 
 **Gotcha**: sections are "virtual" nodes, they are NOT in a tree. So, you may
@@ -103,18 +112,20 @@ be surprised with:
 ```ruby
 page.lookup(Section)
 # => []
+
 section = page.sections.first
 # => <Section...>
+
 section.paragraphs.first.lookup_parent(Section)
 # => []
 section.paragraphs.first.parent
 # => <Page....>
 
-# but there IS Node#section for each node:
-section.paragraphs.first.section
+# but there IS Node#in_sections for each node:
+section.paragraphs.first.in_sections
 # => <Section...>
 # or
-section.paragraphs.first.section(3)
+section.paragraphs.first.in_sections(level: 3)
 # => section of level 3, if paragraph is inside it
 ```
 
