@@ -60,7 +60,7 @@ Infoboxer.wiki('http://mydomain.com/myapipath/api.php').get('My Product')
 ## Setting User-Agent header
 
 (You **should** do it before any significant amount of data extraction,
-per [Wikipedia terms|Wikipedia terms and conditions]):
+per [[Wikipedia terms|Wikipedia terms and conditions]]):
 
 ```ruby
 UA = 'MyCoolTool/1.1 (http://example.com/MyCoolTool/; MyCoolTool@example.com)'
