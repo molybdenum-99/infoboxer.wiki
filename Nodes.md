@@ -20,7 +20,8 @@ which is basically Array with some additions like:
 * `Nodes#text` returns joined text of all nodes
 * Methods like `#fetch` (template variable), `#follow` (wikilink) and
   similar, as well as generic tree lookup methods, are dispatched to all
-  nodes able to respond, and response is returned as `Nodes` again.
+  nodes able to respond, and responses are returned as consolidated
+  `Nodes` array again.
 
 The idea is simple and already seen in DOM tree navigators like Nokogiri
 or jQuery: in most common cases you can work with list of nodes the same
