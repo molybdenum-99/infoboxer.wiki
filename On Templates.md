@@ -54,7 +54,7 @@ It says "main link for this section content is on the page
 There also can be found (though, not on this page):
 * **Simple formatting or text substitutions**, like `{{,}}`
   (means "bold middle dot" -- " · ").
-* **Formatting creators**, like `{{ul` (which allows to do more complex
+* **Formatting creators**, like `{{Bulleted_list` (which allows to do more complex
   formatting than default `* list item` syntax)
 * ...and so on.
 
@@ -67,12 +67,12 @@ First kind is **standalone templates**, which are used on their own:
 ```ruby
 page = Infoboxer.wp.get('Spirit (rover)')
 
-# uses template "Infobox spaceflite: to extract some data
+# uses template "Infobox spaceflite" to extract some data
 page.infobox.fetch('spacecraft_type') 
 
 # uses template "main" to fetch more details about rovers' design and
 # construction
-page.section('Design and construction').main.follow 
+page.sections('Design and construction').main.follow 
 ```
 
 Those templates are out of the normal document flow, so, `page#lookup` are
@@ -88,8 +88,8 @@ puts para.to_text
 # => "...Spirit averaged 169 Wh per day."
 
 # But you can still use rough data of the template!
-para.templates('Convert').fetch(1, 2)
-# => ["169", "Wh"]
+para.templates('Convert').variables
+# => 
 ```
 
 Now, the tricky thing with templates is that they are all interpreted by
@@ -149,8 +149,8 @@ page =
   Infoboxer.wp.get('Spirit (rover)'){
     inline_template('Age in sols'){
       def value
-        d1 = Date.new(*fetch('year1', 'month1', 'day1').map(&:to_i), Date::GREGORIAN)
-        d2 = Date.new(*fetch('year2', 'month2', 'day2').map(&:to_i), Date::GREGORIAN)
+        d1 = fetch_date('year1', 'month1', 'day1')
+        d2 = fetch_date('year2', 'month2', 'day2')
 
         (0.97324429671 * (d2-d1).floor + 0.5).floor
       end
@@ -164,3 +164,8 @@ page =
 page.section('Mission timeline', '2008', 'Winter dust storm').paragraphs.last.text
 # => "From sols 1728 to 1734,..."
 ```
+
+All of this just looks like a rough sketches for now and is subject of
+further improvements.
+
+**Next**: [[Tips and tricks]]
