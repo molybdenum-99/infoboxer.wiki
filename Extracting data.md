@@ -31,7 +31,7 @@ Infoboxer.wp.get('Sri Lanka').
   section('Politics').
   section('Administrative divisions').
   tables.first.body.
-  map{|tr| tr.children.first.to_s}
+  map{|tr| tr.cells.first.to_s}
 # => ["Central", "Eastern", "North Central", "Northern", "North Western", "Sabaragamuwa", "Southern", "Uva", "Western"]
 ```
 
