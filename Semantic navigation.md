@@ -6,22 +6,60 @@ of any kind. But Infoboxer can do it smoother.
 
 ## Simple Shortcuts
 
-* `Page#paragraphs` - all paragraph-level nodes (plain paragraphs, list
-  items, headings, pre-formatted lines - but not tables, templates or lists)
-* `Page#external_links`, `Page#images`, `Page#tables`,
-  `Page#templates` -- pretty self-explanatory
-* `Page#wikilinks` is almost the same, yet it returns you by default only
-  no-namespace wikilinks, you can do `#wikilinks('Namespace')` to
-  receive wikilinks in namespace, and `#wikilinks(nil)` to receive all
-  of them
-* All of above methods can take any number of additional selectors, so
-  you can do things like `Page#tables(class: 'wikitable')`
-* Same methods are available in any node, so you can do something like
-  `page.paragraphs.first.wikilinks` easily
-* `Node#bold?`, `Node#italic?`, `Node#heading?` and `Node#heading?(level)`
-  are checks if current node **inside** named formatting. Use it like
-  `page.wikilinks.select(&:bold?)` -- only bold, significant links!
-* Any more ideas? Drop me a line! (Or pull request ;)
+(JFYI: API docs for `SemanticNavigation` module lists all of theese in
+more orderly manner.)
+
+Shoftcuts for receiving node lists of some type:
+
+```ruby
+# Get all paragraphs on a page
+page.paragraphs
+# =>
+
+# And other basic node kinds:
+page.wikilinks
+page.external_links
+page.images
+page.tables
+page.templates
+page.lists
+page.headings
+
+# Refine your query:
+page.headings(level: 3)
+
+# Special shortcut for template names:
+page.templates('see')
+# or even
+page.templates(/^Infobox/)
+
+# Wikilinks namespace
+page.wikilinks
+# => only default namespace wikilinks
+
+page.wikilinks('Category')
+# => wikilinks in 'Category' namespace
+
+page.wikilinks(nil)
+# => all wikilinks in all the namespaces
+```
+
+Shorcuts for examining node style:
+```ruby
+node = page.wikilinks.first
+node.bold? # is this link INSIDE bold tag?
+node.italic?
+node.heading?
+node.heading?(3) # is it inside heading level 3?
+
+# (Slightly) useful example:
+Infoboxer.wp.get('Einstein (disambiguation)').
+  wikilinks.select(&:bold?)
+# => only bold disambiguation links,
+#    which typically mark the most common use(s) of this word
+```
+
+_Any more ideas? Drop me a line! (Or pull request ;)_
 
 ## Document Sections
 
