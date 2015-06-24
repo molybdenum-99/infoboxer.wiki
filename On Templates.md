@@ -161,7 +161,7 @@ page =
     }
   }
 
-page.section('Mission timeline', '2008', 'Winter dust storm').paragraphs.last.text
+page.sections('Mission timeline', '2008', 'Winter dust storm').paragraphs.last.text
 # => "From sols 1728 to 1734,..."
 ```
 

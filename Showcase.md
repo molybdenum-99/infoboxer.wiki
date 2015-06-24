@@ -16,7 +16,7 @@ Shows:
 
 ```ruby
 table = Infoboxer.wp.get('Porsche 991').
-  section('Engines' => 'Performance').
+  sections('Engines' => 'Performance').
   tables.first
 
 table.body_rows.

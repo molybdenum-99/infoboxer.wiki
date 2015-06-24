@@ -116,7 +116,7 @@ page.lookup(Section)
 section = page.sections.first
 # => <Section...>
 
-section.paragraphs.first.lookup_parent(Section)
+section.paragraphs.first.lookup_parents(Section)
 # => []
 section.paragraphs.first.parent
 # => <Page....>
