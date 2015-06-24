@@ -1,10 +1,20 @@
-Why the Infoboxer, in the first place?
+## Why the Infoboxer, in the first place?
 
 Wikipedia has lots of informations. Some can say, all of world "common"
 information (and others can say it is misleading, incomplete, or broken
 in any way possible).
 
-TODO: information extraction
+For many cases and topics, Wikipedia has more well-organized, up-to-date,
+reliable, structured information than many specialized APIs and datasets.
+
+Yet it is not easy to extract this information -- neither from rendered
+HTML pages nor from raw Wikitext. Or it rather **was not easy** --
+before Infoboxer. It tries to be useful for extracting chunks (even large
+chunks) of uniform and clean data from whatever structures Wikipedia
+pages contain.
+
+Infoboxer is neither AI nor some panacea, it is just a tool (a handy one,
+I hope).
 
 ## So, why not DBPedia?
 
@@ -15,7 +25,7 @@ with existing ontologies and overall awesome.
 
 But DBPedia also **is**:
 
-* **outdated** -- at a time I'm writing it (May 26, 2015), DBPedia resources,
+* **outdated** -- at a time I'm writing this (May 26, 2015), DBPedia resources,
   accessible online, are from Wikipedia dump of May 02, 2014. Yep, 2014.
   More than year old. Enough for some topics, dramatically outdated for
   others (governments, movies, solar eclypse, births and deaths...);
