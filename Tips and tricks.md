@@ -30,7 +30,7 @@ You can also inspect the structure with Infoboxer's help:
 
 ```ruby
 puts Infoboxer.wp.get('Breaking Bad (season 1)').
-  section('Episodes').to_tree
+  sections('Episodes').to_tree
 # Output:
 # <Section>
 # .....
@@ -50,9 +50,8 @@ After this introspection, the extraction algo is clear:
 
 ```ruby
 Infoboxer.wp.get('Breaking Bad (season 1)').
-  section('Episodes').templates(/^Episode list/).map{|t|
-    t.fetch_hash('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
-  }
+  sections('Episodes').templates(/^Episode list/).
+  fetch_hash('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
 # => .... TODO
 ```
 
