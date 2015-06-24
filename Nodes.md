@@ -1,6 +1,6 @@
 Infoboxer page tree consists of **nodes**. Node is some piece of document,
-which either contains text (Text node), or other nodes (like Italic with
-text inside or Paragraph), or it can be empty (HR node or BR node).
+which either contains text (`Text` node), or other nodes (like `Italic` with
+text inside or `Paragraph`), or it can be empty (`HR` node or `BR` node).
 
 The basic methods for each node are:
 * `Node#text` -- plaintext representation of node contents
