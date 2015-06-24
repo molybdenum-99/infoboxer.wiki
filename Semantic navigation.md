@@ -132,4 +132,5 @@ section.paragraphs.first.in_sections(level: 3)
 **Next topics:**
 * [[On Templates]] -- the real strenght (and sometimes the real pain of
   Wikipedia content is in templates'
-* [[Tips and tricks]] -- 
+* [[Tips and tricks]] -- Here the full process of information extraction
+  is described, alongside with some useful tips and gotchas
