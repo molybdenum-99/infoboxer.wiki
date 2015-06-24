@@ -31,4 +31,5 @@ Infoboxer.user_agent = UA
 
 # or, alternatively, just for one target site:
 client = Infoboxer.wikipedia(user_agent: UA)
+client.get('Argentina')
 ```
