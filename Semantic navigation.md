@@ -9,9 +9,11 @@ of any kind. But Infoboxer can do it smoother.
 (JFYI: API docs for `SemanticNavigation` module lists all of theese in
 more orderly manner.)
 
-Shoftcuts for receiving node lists of some type:
+Shortcuts for receiving node lists of some type:
 
 ```ruby
+page = Infoboxer.wp.get('Argentina')
+
 # Get all paragraphs on a page
 page.paragraphs
 # =>
@@ -79,7 +81,7 @@ page.sections # top-level document sections, made of heading and nodes
 
 sec = page.sections.first
 sec.heading # => <Heading(level=2)....>
-sec.body # => all nodes in section
+sec.children # => all nodes in section
 
 # Further navigation inside section:
 sec.paragraphs.first.images

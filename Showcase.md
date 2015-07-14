@@ -38,7 +38,7 @@ Infoboxer.wp.get('Kilgore Trout').
     {
       title: li.lookup(Italic).first.text,
       mention: li.lookup(Italic)[1].text,
-      type: li.section.heading.text_
+      type: li.in_sections.heading.text_
     }
   }
 # => ...
@@ -53,8 +53,8 @@ Shows:
 
 ```ruby
 Infoboxer.wikivoyage.get('Chiang Mai').
-  section('See' => 'Elephants').templates('see').
-  fetch_hash('name', 'address', 'price')
+  sections('See' => 'Elephants').templates(name: 'see').
+  fetch_hashes('name', 'address', 'price')
 # => ...
 ```
 

@@ -28,8 +28,7 @@ Like this:
 
 ```ruby
 Infoboxer.wp.get('Sri Lanka').
-  section('Politics').
-  section('Administrative divisions').
+  sections('Politics', 'Administrative divisions').
   tables.first.body.
   map{|tr| tr.cells.first.to_s}
 # => ["Central", "Eastern", "North Central", "Northern", "North Western", "Sabaragamuwa", "Southern", "Uva", "Western"]

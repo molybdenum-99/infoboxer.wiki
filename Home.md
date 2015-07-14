@@ -7,9 +7,8 @@ and queriable way. Like this:
 ```ruby
 Infoboxer.wikipedia.
   get('Breaking Bad (season 1)').
-  sections('Episodes').
-  templates(/^Episode list/).
-  fetch_hash('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
+  sections('Episodes').templates(name: /^Episode list/).
+  fetch_hashes('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
 # => 
 ```
 
