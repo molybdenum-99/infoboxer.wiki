@@ -84,7 +84,7 @@ Second kind is **in the flow** templates. For example:
 para = Infoboxer::Parser.paragraph %Q{...Spirit averaged {{Convert|169|Wh}} per day.}
 
 # See, there's no blanks on their place, but rather computed value instead!
-puts para.to_text
+puts para.text
 # => "...Spirit averaged 169 Wh per day."
 
 # But you can still use rough data of the template!
