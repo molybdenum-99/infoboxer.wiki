@@ -15,7 +15,7 @@ file as an example, you can easily (I hope) define your own handlers.
 If it would be handlers for Wikipedia in your language -- please, send
 it to me as a patch/pull request, it would be really appreciated!
 
-TODO: Not enough information!!!
+**TODO: Not enough information!!!**
 
 **NB**: Wikipedia has local strings in many essential markup parts, like
 `[[File:` (which means start of embedded media) -- this also can look like

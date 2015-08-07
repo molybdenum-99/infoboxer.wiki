@@ -60,6 +60,8 @@ There also can be found (though, not on this page):
 
 ## Templates for data extraction
 
+**FIXME: OUTDATED, WILL BE FIXED ON 10-15.08.2015**
+
 From data extraction point of view, there's basically only two kinds:
 
 First kind is **standalone templates**, which are used on their own:
