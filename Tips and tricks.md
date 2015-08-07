@@ -1,4 +1,4 @@
-## Getting Everything Together
+**Getting Everything Together**
 
 The overall process of information extraction from Wikipedia pages can
 look like this:
@@ -50,9 +50,12 @@ After this introspection, the extraction algo is clear:
 
 ```ruby
 Infoboxer.wp.get('Breaking Bad (season 1)').
-  sections('Episodes').templates(name: /^Episode list/).
+  sections('Episodes').templates(name: 'Episode table').
+  fetch('episodes').templates(name: /^Episode list/).
   fetch_hashes('EpisodeNumber', 'EpisodeNumber2', 'Title', 'ShortSummary')
-# => .... TODO
+# => [{"EpisodeNumber"=>#<Var(EpisodeNumber): 1>, "EpisodeNumber2"=>#<Var(EpisodeNumber2): 1>, "Title"=>#<Var(Title): Pilot>, "ShortSummary"=>#<Var(ShortSummary): Walter White, a 50-year old che...>},
+#     {"EpisodeNumber"=>#<Var(EpisodeNumber): 2>, "EpisodeNumber2"=>#<Var(EpisodeNumber2): 2>, "Title"=>#<Var(Title): Cat's in the Bag...>, "ShortSummary"=>#<Var(ShortSummary): Walt and Jesse try to dispose o...>},
+#     ...and so on
 ```
 
 **3.** Typically, pages of same type (episodes list of TV shows, or articles
@@ -67,7 +70,7 @@ cases. Life is complicated. Wikipedia is complicated.
 
 * There's several "common ancestor" node classes, that are never
   instantiated, but useful for generic lookup:
-  * `lookup(BaseParagraph)` -- all "paragraph-level" nodes (paragraphs,
+  * `lookup(:BaseParagraph)` -- all "paragraph-level" nodes (paragraphs,
     headings, lists, ....);
-  * `lookup(List)` -- all ordered, unordered and definition lists;
-  * `lookup(BaseCell)` -- table plain cell and heading cell.
+  * `lookup(:List)` -- all ordered, unordered and definition lists;
+  * `lookup(:BaseCell)` -- table plain cell and heading cell.
