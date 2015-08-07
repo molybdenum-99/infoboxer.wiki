@@ -1,5 +1,6 @@
 **Infoboxer** is created by [me](http://zverok.github.io/), but I don't
-put it in my personal GitHub. Infoboxer is a first part of a huge and
+put it in my [personal GitHub](https://github.com/zverok).
+Infoboxer is a first part of a huge and
 ambitious **Molybdenum** project, which is an attempt to create a set of
 scientific and quasi-scientific libraries Ruby lacks.
 
