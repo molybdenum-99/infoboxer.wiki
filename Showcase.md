@@ -4,13 +4,14 @@ idea of what Infoboxer can do.
 ## Some info on Argentina
 
 ```ruby
-puts Infoboxer.wp.get('Argentina').infobox.fetch('ethnic_groups')
-# => ...
+puts Infoboxer.wp.get('Argentina').infobox.fetch('leader_name1')
+# Prints: 
+#  Cristina Fernández de Kirchner
 ```
 
 Shows:
 * simple page and infobox data extraction;
-* text output from complex nodes.
+* readable representation of tree nodes.
 
 ## Porshe 911 engines
 
@@ -19,9 +20,16 @@ table = Infoboxer.wp.get('Porsche 991').
   sections('Engines' => 'Performance').
   tables.first
 
+headings = table.heading_row.cells.map(&:to_s)
+# => ["Model", "Transmission", "Engine", "Top speed", "Acceleration 0-100", "Emissions"]
+
 table.body_rows.
-  map{|tr| table.heading_row.cells.zip(tr.cells).to_h}
-# => ...
+  map{|tr|
+    headings.zip(tr.cells.map(&:to_s)).to_h
+  }
+# => [{"Model"=>"Carrera", "Transmission"=>"7-speed man", "Engine"=>"3.4", "Top speed"=>"289 km/h", "Acceleration 0-100"=>"4.8", "Emissions"=>"211 g/km"},
+#     {"Model"=>"Carrera", "Transmission"=>"7-speed PDK", "Engine"=>"3.4", "Top speed"=>"287 km/h", "Acceleration 0-100"=>"4.6", "Emissions"=>"191 g/km"},
+#     ...and so on...
 ```
 
 Shows:
@@ -34,14 +42,16 @@ Shows:
 ```ruby
 Infoboxer.wp.get('Kilgore Trout').
   sections('"Works" by Kilgore Trout' => /.*/).
-  lookup(ListItem).map{|li|
+  lookup(:ListItem).map{|li|
     {
-      title: li.lookup(Italic).first.text,
-      mention: li.lookup(Italic)[1].text,
-      type: li.in_sections.heading.text_
+      title: li.lookup(:Italic).first.text,
+      mention: li.lookup(:Italic)[1].text,
+      type: li.in_sections.first.heading.text_
     }
   }
-# => ...
+# => [{:title=>"Barring-gaffner of Bagnialto or This Year's Masterpiece", :mention=>"Breakfast of Champions", :type=>"Novels"},
+#     {:title=>"The Big Board", :mention=>"Slaughterhouse-Five", :type=>"Novels"},
+#     ...and so on
 ```
 
 Shows:
@@ -55,7 +65,8 @@ Shows:
 Infoboxer.wikivoyage.get('Chiang Mai').
   sections('See' => 'Elephants').templates(name: 'see').
   fetch_hashes('name', 'address', 'price')
-# => ...
+# => [{"name"=>#<Var(name): Baanchang Elephant Park>, "address"=>#<Var(address): 147/1 Rachadamnoen Rd>, "price"=>#<Var(price): 4500 baht a day (can be split b...>}
+#     ...and so on...
 ```
 
 Shows:
@@ -70,9 +81,10 @@ Shows:
 Infoboxer.wp.
   get('Argentina', 'Bolivia', 'Chile').
   infobox.fetch('leader_name1').
-    lookup(Wikilink).follow.
-    infobox.fetch('name', 'office', 'birth_date')
-# => ...
+    lookup(:Wikilink).follow.
+    infobox.fetch_hashes('name', 'office', 'birth_date')
+# => [{"name"=>#<Var(name): Cristina Fernández de Kirchner>, "office"=>#<Var(office): President of Argentina>, "birth_date"=>#<Var(birth_date): 1953-02-19>},
+#    ...and so on
 ```
 
 Shows:
