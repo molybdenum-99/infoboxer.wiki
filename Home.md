@@ -18,5 +18,5 @@ Infoboxer.wikipedia.
 See more of simple examples at [[Showcase]], and proceed to [[Retrieving pages]]
 and [[Extracting data]].
 
-There's also [API docs](link/to/docs) and
+There's also [API docs](http://www.rubydoc.info/gems/infoboxer) and
 [README](https://github.com/molybdenum-99/infoboxer) on GitHub.
