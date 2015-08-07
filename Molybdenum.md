@@ -8,7 +8,7 @@ The word "molybdenum" is not-so-clever pun¹ on [Wolfram Langauge](https://www.w
 which is my main inspiration -- not in syntax or semantics, but in set
 of features that should be available in a syngle line of code.
 
-¹ _both wolfram and molybdenum are of same class of
+¹ _Both wolfram and molybdenum are of same class of
 [refractory metals](https://en.wikipedia.org/wiki/Refractory_metals)._
 
 Finally, organizations name, "molybdenum-99", relates to Molybdenum-99
