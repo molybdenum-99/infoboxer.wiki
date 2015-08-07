@@ -55,6 +55,8 @@ section.paragraphs.first.in_sections
 # => [<Section...>, <Section...>...]
 ```
 
+See also [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Navigation/Sections).
+
 **Next topics:**
 * [[On Templates]] -- the real strenght (and sometimes the real pain of
   Wikipedia content is in templates'

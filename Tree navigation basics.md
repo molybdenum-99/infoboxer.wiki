@@ -43,7 +43,7 @@ page.lookup(UnorderedList).lookup_children(text: /Argentinian/)
 
 Arguments passed to any `lookup_*` method is a list of selectors, which
 can contain those values:
-* Node class (like `ListItem`);
+* Node class (like `ListItem`) or class-name symbols (like `:ListItem`);
 * Symbol (like `:empty?`) -- Node is checked for having this method and
   returning truthy value from it;
 * Hash of "symbol => pattern" values, where `symbol` is any node getter,
@@ -54,9 +54,9 @@ can contain those values:
 It's not an XPath-strength solution, yet it is straightforward and flexible
 (and it is pure Ruby).
 
-See also [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Navigation/Lookup/Node)
+See also [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Navigation/Lookup/Node).
 
 Surprisingly, that's enough power to get virtually everything Wikipedia
 can provide. Yet there's more!
 
-**Next: [[Navigation shortcuts]] and [[Navigating by sections]]**
+**Next: [[Navigation shortcuts]]**
