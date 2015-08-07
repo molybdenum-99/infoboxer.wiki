@@ -11,7 +11,7 @@ The basic methods for each node are:
 
 Also, many nodes has some convinience methods and additional attributes,
 like `Wikilink#link`, or `Image#caption`, or `Template#name` -- all of
-them can be found in [API docs](link/to/api).
+them can be found in [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Tree).
 
 ## Nodes collection
 
@@ -26,5 +26,7 @@ which is basically Array with some additions like:
 The idea is simple and already seen in DOM tree navigators like Nokogiri
 or jQuery: in most common cases you can work with list of nodes the same
 way you work with only node.
+
+See also [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Tree/Nodes).
 
 **Next: [[Tree navigation basics]]**

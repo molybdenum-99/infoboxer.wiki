@@ -4,7 +4,8 @@
 * [[Extracting data]]
   * [[Nodes]]
   * [[Tree navigation basics]]
-  * [[Semantic navigation]]
+  * [[Navigation shortcuts]]
+  * [[Navigating by sections]]
   * [[On Templates]]
   * [[Tips and tricks]]
 * **Advanced topics**

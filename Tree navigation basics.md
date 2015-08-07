@@ -5,27 +5,33 @@ and easily understandable:
 * on the first level there's paragraphs, headings, lists and tables;
 * inside them is inline markup: bolds and italics, links, images, templates
   and allowed HTML tags;
-* each tree node type has its own class with obvious name: `Infoboxer::Paragraph`,
-  `Infoboxer::Heading`, `Infoboxer::UnorderedList` and so on.
+* each tree node type has its own class with obvious name: `Infoboxer::Tree::Paragraph`,
+  `Infoboxer::Tree::Heading`, `Infoboxer::Tree::UnorderedList` and so on.
 
 Tree navigation is done like this:
 
 ```ruby
+include Infoboxer::Tree
+
 # Node#lookup
 page.lookup(Wikilink) # all wikilinks on page
 page.lookup(Heading, level: 3) # all headings of level 3 only
 page.lookup(Wikilink){|l| l.text.include?('federation')}
 
+# if you don't want to include Infoboxer::Tree, class-y symbols are
+# also working:
+page.lookup(:Wikilink) # all wikilinks on page
+
 # Node#lookup_children
-page.lookup(Paragraph).first.lookup_children(Italic)
+page.lookup(:Paragraph).first.lookup_children(:Italic)
 # => only italics which are direct children of the para (doesn't returns
 #    italics inside links, for example)
 
 # Node#lookup_parents
-page.lookup(ListItem).first.lookup_parents(UnorderedList)
+page.lookup(:ListItem).first.lookup_parents(:UnorderedList)
 
 # Node#lookup_siblings
-page.lookup(ListItem).first.lookup_siblings(index: 4)
+page.lookup(:ListItem).first.lookup_siblings(index: 4)
 ```
 
 Each lookup returns [[Nodes|Nodes#nodes-collection]] type, and it has
@@ -48,7 +54,9 @@ can contain those values:
 It's not an XPath-strength solution, yet it is straightforward and flexible
 (and it is pure Ruby).
 
+See also [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Navigation/Lookup/Node)
+
 Surprisingly, that's enough power to get virtually everything Wikipedia
 can provide. Yet there's more!
 
-**Next: [[Semantic navigation]]**
+**Next: [[Navigation shortcuts]] and [[Navigating by sections]]**
