@@ -8,7 +8,7 @@ For many cases and topics, Wikipedia has more well-organized, up-to-date,
 reliable, structured information than many specialized APIs and datasets.
 
 Yet it is not easy to extract this information -- neither from rendered
-HTML pages nor from raw Wikitext. Or it rather **was not easy** --
+HTML pages nor from raw Wikitext. Or it rather **was not** easy --
 before Infoboxer. It tries to be useful for extracting chunks (even large
 chunks) of uniform and clean data from whatever structures Wikipedia
 pages contain.

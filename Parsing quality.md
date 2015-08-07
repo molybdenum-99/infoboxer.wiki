@@ -10,11 +10,10 @@ pages. But for now, if you'll encounter some bugs or inconsitencies -- just
 show them to me.
 
 Still, there may be failures on pages:
-* extensively using `<source>` or `<pre>` tags -- Infoboxer will try to
-  parse inside this, and results are unpredictable;
-* about programming, with many of source code fragments -- same as above;
+* extensively using `<source>` tags (with programming languages code) --
+  Infoboxer will try to parse inside this, and results are unpredictable;
 * template definitions (i.e. pages like [Template:Episode list](https://en.wikipedia.org/wiki/Template:Episode_list))
--- most of used there features are not implemented.
+  -- most of used there features are not implemented.
 
 Also, really complicated embedded HTML may produce something strange --
 but it is not seen on typical Wikipedia page.
