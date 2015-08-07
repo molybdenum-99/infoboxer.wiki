@@ -30,34 +30,29 @@ page.sections('Culture').sections('Visual arts')
 page.sections('Culture', 'Visual arts')
 # or sugar for second-level sections:
 page.sections('Culture' => 'Visual arts')
-# => 
 
 # multiple sections:
 page.sections('Culture' => /.*/)
-# =>
 ```
 
 **Gotcha**: sections are "virtual" nodes, they are NOT in a tree. So, you may
 be surprised with:
 
 ```ruby
-page.lookup(Section)
+page.lookup(:Section)
 # => []
 
 section = page.sections.first
 # => <Section...>
 
-section.paragraphs.first.lookup_parents(Section)
+section.paragraphs.first.lookup_parents(:Section)
 # => []
 section.paragraphs.first.parent
 # => <Page....>
 
 # but there IS Node#in_sections for each node:
 section.paragraphs.first.in_sections
-# => <Section...>
-# or
-section.paragraphs.first.in_sections(level: 3)
-# => section of level 3, if paragraph is inside it
+# => [<Section...>, <Section...>...]
 ```
 
 **Next topics:**
