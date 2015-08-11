@@ -98,7 +98,7 @@ automatically from Wikipedia template definitions.
 
 This requires a lot of work. The most basic of it for **English Wikipedia**
 was already done (you can look at it in
-[repo]](https://github.com/molybdenum-99/infoboxer/blob/master/lib/infoboxer/definitions/en.wikipedia.org.rb)).
+[repo](https://github.com/molybdenum-99/infoboxer/blob/master/lib/infoboxer/definitions/en.wikipedia.org.rb)).
 
 A help will be gladly appreciated to enchance those definitions and add
 another sets -- for other WikiMedia projects, for other languages Wikipedias
