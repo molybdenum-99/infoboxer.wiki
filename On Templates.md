@@ -58,116 +58,53 @@ There also can be found (though, not on this page):
   formatting than default `* list item` syntax)
 * ...and so on.
 
-## Templates for data extraction
-
-**FIXME: OUTDATED, WILL BE FIXED ON 10-15.08.2015**
-
-From data extraction point of view, there's basically only two kinds:
-
-First kind is **standalone templates**, which are used on their own:
-
-```ruby
-page = Infoboxer.wp.get('Spirit (rover)')
-
-# uses template "Infobox spaceflite" to extract some data
-page.infobox.fetch('spacecraft_type') 
-
-# uses template "main" to fetch more details about rovers' design and
-# construction
-page.sections('Design and construction').main.follow 
-```
-
-Those templates are out of the normal document flow, so, `page#lookup` are
-not looking inside them, and `page#to_text` are render nothing on their place.
-
-Second kind is **in the flow** templates. For example:
-
-```ruby
-para = Infoboxer::Parser.paragraph %Q{...Spirit averaged {{Convert|169|Wh}} per day.}
-
-# See, there's no blanks on their place, but rather computed value instead!
-puts para.text
-# => "...Spirit averaged 169 Wh per day."
-
-# But you can still use rough data of the template!
-para.templates('Convert').variables
-# => 
-```
-
-Now, the tricky thing with templates is that they are all interpreted by
-names. And there are many, many of them. And they are different in all
-the wikis, look at francaise:
-
-```ruby
-Infoboxer.wp(:fr).get('Spirit (rover)').templates.map(&:name).map(&:downcase).uniq.sort
-# => [",", "...", "1er", "article", "article principal", "clr", "coord", "formatnum:124500", "infobox engin spatial", "lien", "lien brisé", "lien web", "multiple image", "ouvrage", "palette sondes spatiales martiennes", "portail", "références", "s-", "unité", "voir homonymes"]
-```
-
 ## Templates in Infoboxer
 
-Infoboxer provides a small DSL for defining how to treat templates by
-their name. Most commonly used templates of **English Wikipedia** are
-already defined in `media_wiki/traits/en.wikipedia.org.rb`. The help
-would be gratefully appreciated to expand defined templates list and
-define them for other languages and Wikis.
-
-Basically, the things are working this way:
-* Any template is **standalone** by default (and instances of class Template);
-* You can define that <templatename> is **inline template** -- templates
-  with this name become traversable by page lookup; their unnamed variables
-  become children, and named variables are node params now; text of such
-  templates is rendered by joining children texts (those templates are
-  instances of InFlowTemplate).
-* You can redefine `#text` and `#children` to achieve desired effects (for
-  example, default behavior for `{{Convert|100|km|mi}}` would produce
-  "100kmmi", but in was redefined to make more reasonable output "100 km");
-* Basically, you can define some additional functionality for any
-  template.
-
-All template-related definitions are done either in "site traits":
+Infoboxer's parse tree allows you to navigate by templates like any other
+nodes on the page, and fetch their variables. Just like this:
 
 ```ruby
-MediaWiki.traits_for('fr.wikipedia.org') do
-  inline_template 'coord'
-
-  inline_template ',' do
-    def text
-      ' · '
-    end
-  end
-
-  template /^Infobox/ do
-    def duration
-      fetch('durée')
-    end
-  end
-end
+Infoboxer.wp.get('Argentina').
+  lookup(:Template, name: 'Infobox country').
+  fetch('leader_name1', 'leader_title1')
+# => [#<Var(leader_name1): Cristina Fernández de Kirchner>, #<Var(leader_title1): President>]
 ```
 
-...or it can be done in block while fetching the page:
+See [API docs](http://www.rubydoc.info/gems/infoboxer/Infoboxer/Tree/Template) for
+more on basic Template class functionality.
 
-```ruby
-page =
-  Infoboxer.wp.get('Spirit (rover)'){
-    inline_template('Age in sols'){
-      def value
-        d1 = fetch_date('year1', 'month1', 'day1')
-        d2 = fetch_date('year2', 'month2', 'day2')
+The thing is, its not enough for most tasks. Many templates (like
+[Template:Convert](https://en.wikipedia.org/wiki/Template:Convert))
+are crying to have additional methods and services to be useful for
+information extraction.
 
-        (0.97324429671 * (d2-d1).floor + 0.5).floor
-      end
+Another issue is text rendering: by default, most reasonable thing Infoboxer
+can do with paragraph like `Some text {{template|value|other=value}} another text`
+is just not render the template at all (render as empty string) -- as many
+of templates are NOT supposed to be in "normal" content flow.
 
-      def text
-        value.to_s
-      end
-    }
-  }
+But there are others, like when you have wikitext like:
 
-page.sections('Mission timeline', '2008', 'Winter dust storm').paragraphs.last.text
-# => "From sols 1728 to 1734,..."
 ```
+Einstein was born {{Birth date|df=yes|1879|3|14}} in Ulm.
+```
+...you would not be happy with rendering it like "Einstein was born in Ulm",
+neither like "Einstein was born df=yes1879314 in Ulm".
 
-All of this just looks like a rough sketches for now and is subject of
-further improvements.
+The only way to render templates properly, and to add some functionality
+for arbitrary templates is to provide _template definitions_. Yes,
+for each (popular) template. And no, they almost never can be created
+automatically from Wikipedia template definitions.
+
+This requires a lot of work. The most basic of it for **English Wikipedia**
+was already done (you can look at it in
+[repo]](https://github.com/molybdenum-99/infoboxer/blob/master/lib/infoboxer/definitions/en.wikipedia.org.rb)).
+
+A help will be gladly appreciated to enchance those definitions and add
+another sets -- for other WikiMedia projects, for other languages Wikipedias
+and so on.
+
+_All of this just looks like a rough sketches for now and is subject of
+further improvements._
 
 **Next**: [[Tips and tricks]]
