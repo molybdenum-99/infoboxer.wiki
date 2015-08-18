@@ -25,10 +25,6 @@ with existing ontologies and overall awesome.
 
 But DBPedia also **is**:
 
-* **outdated** -- at a time I'm writing this (May 26, 2015), DBPedia resources,
-  accessible online, are from Wikipedia dump of May 02, 2014. Yep, 2014.
-  More than year old. Enough for some topics, dramatically outdated for
-  others (governments, movies, solar eclypse, births and deaths...);
 * **incomplete** (and information is lost unrecoverably) -- DBPedia maps
   only subset of properties and areas of Wikipedia pages, and everything
   left behind that mapping can not be received through DBPedia at all;
@@ -39,6 +35,12 @@ But DBPedia also **is**:
 * **complicated** -- for querying the simplest data, you should have
   some understanding of Semantic Web technologies -- RDF, triples,
   namespaces, literals representation, sometimes SPARQL...
+* **outdated** -- at a time I'm writing this (May 26, 2015), DBPedia resources,
+  accessible online, are from Wikipedia dump of May 02, 2014. Yep, 2014.
+  More than year old. Enough for some topics, dramatically outdated for
+  others (governments, movies, solar eclypse, births and deaths...);
+  **UPD**: I've been pointed to live.dbpedia.org, so, this point seems
+  to be obsolete.
 
 So, I've tried to implement simpler and cleaner (and also more up-to-date)
 way to grab your data.
