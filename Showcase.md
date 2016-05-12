@@ -13,7 +13,7 @@ Shows:
 * simple page and infobox data extraction;
 * readable representation of tree nodes.
 
-## Porshe 911 engines
+## Porsche 911 engines
 
 ```ruby
 table = Infoboxer.wp.get('Porsche 991').
